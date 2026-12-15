@@ -28,7 +28,7 @@ val kotestVersion = "6.2.7"
 val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 val jsonSchemaValidatorVersion = "3.0.9"
 val inntektsmeldingKontrakt = "2026.11.30-08-47-489ba"
-val opentelemetryApiVersion = "1.68.0"
+val opentelemetryApiVersion = "1.69.0"
 val opentelemetryInstrumentationVersion = "2.34.0"
 val mockWebServerVersion = "5.5.1"
 
