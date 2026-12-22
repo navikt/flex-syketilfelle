@@ -24,7 +24,7 @@ repositories {
 val tokenSupportVersion = "6.0.12"
 val logstashLogbackEncoderVersion = "9.0"
 val testContainersVersion = "2.0.5"
-val kotestVersion = "6.2.7"
+val kotestVersion = "6.3.0"
 val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 val jsonSchemaValidatorVersion = "3.0.9"
 val inntektsmeldingKontrakt = "2026.11.30-08-47-489ba"
