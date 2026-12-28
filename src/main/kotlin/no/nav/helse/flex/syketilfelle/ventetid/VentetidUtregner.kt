@@ -282,7 +282,9 @@ class VentetidUtregner(
                     }
                 }
 
-                else -> periode
+                else -> {
+                    periode
+                }
             }
         }
 

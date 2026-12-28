@@ -38,9 +38,11 @@ class SykmeldingLagring(
                                 SYKMELDINGSENDT_TOPIC -> {
                                     Tag.SENDT in it.tags.tagsFromString()
                                 }
+
                                 SYKMELDINGBEKREFTET_TOPIC -> {
                                     Tag.BEKREFTET in it.tags.tagsFromString()
                                 }
+
                                 else -> {
                                     // Sletter alle sykmelding biter
                                     true

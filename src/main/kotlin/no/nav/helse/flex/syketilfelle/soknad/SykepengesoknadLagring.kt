@@ -24,10 +24,16 @@ class SykepengesoknadLagring(
 
     private fun SykepengesoknadDTO.skalBehandles(): Boolean =
         when (this.type) {
-            ARBEIDSTAKERE -> true
+            ARBEIDSTAKERE -> {
+                true
+            }
+
             BEHANDLINGSDAGER, GRADERT_REISETILSKUDD -> {
                 this.arbeidssituasjon == ArbeidssituasjonDTO.ARBEIDSTAKER
             }
-            else -> false
+
+            else -> {
+                false
+            }
         }
 }

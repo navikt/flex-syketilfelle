@@ -110,8 +110,14 @@ private fun SykmeldingsperiodeAGDTO.finnTagsForPeriode(sykmeldingKafkaMessage: S
         val sykmeldingsgrad = this.gradert?.grad
 
         return when (this.type) {
-            PeriodetypeDTO.BEHANDLINGSDAGER -> Tag.BEHANDLINGSDAGER
-            PeriodetypeDTO.AKTIVITET_IKKE_MULIG -> Tag.INGEN_AKTIVITET
+            PeriodetypeDTO.BEHANDLINGSDAGER -> {
+                Tag.BEHANDLINGSDAGER
+            }
+
+            PeriodetypeDTO.AKTIVITET_IKKE_MULIG -> {
+                Tag.INGEN_AKTIVITET
+            }
+
             else -> {
                 when {
                     sykmeldingsgrad == null -> Tag.UKJENT_AKTIVITET
@@ -136,11 +142,26 @@ private fun SykmeldingsperiodeAGDTO.finnTagsForPeriode(sykmeldingKafkaMessage: S
 
 private fun SykmeldingKafkaMessage.finnStatustag(): Tag =
     when (val statusEvent = this.event.statusEvent) {
-        STATUS_APEN -> Tag.NY
-        STATUS_AVBRUTT -> Tag.AVBRUTT
-        STATUS_UTGATT -> Tag.UTGAATT
-        STATUS_SENDT -> Tag.SENDT
-        STATUS_BEKREFTET -> Tag.BEKREFTET
+        STATUS_APEN -> {
+            Tag.NY
+        }
+
+        STATUS_AVBRUTT -> {
+            Tag.AVBRUTT
+        }
+
+        STATUS_UTGATT -> {
+            Tag.UTGAATT
+        }
+
+        STATUS_SENDT -> {
+            Tag.SENDT
+        }
+
+        STATUS_BEKREFTET -> {
+            Tag.BEKREFTET
+        }
+
         else -> {
             throw IllegalStateException("Mottok en ukjent statusevent: $statusEvent")
         }
