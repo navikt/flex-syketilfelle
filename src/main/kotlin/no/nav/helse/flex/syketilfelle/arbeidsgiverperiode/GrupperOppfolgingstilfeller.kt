@@ -31,6 +31,7 @@ fun grupperIOppfolgingstilfeller(tidslinje: List<Syketilfelledag>): List<Oppfolg
                     sisteDagIArbeidsgiverperiode = it
                 }
             }
+
             else -> { // Er syk
                 sisteSykedagEllerFeriedagIOppfolgingstilfelle = it.dag
                 gjeldendeSyketilfelledagListe.add(it)

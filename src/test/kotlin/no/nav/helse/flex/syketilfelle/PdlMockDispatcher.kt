@@ -16,8 +16,11 @@ object PdlMockDispatcher : Dispatcher() {
         val graphReq: GraphQLRequest = objectMapper.readValue(request.body!!.utf8())
         val ident = graphReq.variables["ident"] ?: return MockResponse(code = 400)
         return when {
-            ident.startsWith("2") -> skapResponse(listOf(ident, ident.replaceFirstChar { "1" }))
-            ident.startsWith("3") ->
+            ident.startsWith("2") -> {
+                skapResponse(listOf(ident, ident.replaceFirstChar { "1" }))
+            }
+
+            ident.startsWith("3") -> {
                 skapResponse(
                     listOf(
                         ident,
@@ -25,8 +28,11 @@ object PdlMockDispatcher : Dispatcher() {
                         ident.replaceFirstChar { "2" },
                     ),
                 )
+            }
 
-            else -> skapResponse(listOf(ident))
+            else -> {
+                skapResponse(listOf(ident))
+            }
         }
     }
 

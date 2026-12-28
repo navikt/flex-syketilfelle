@@ -1,5 +1,6 @@
 package no.nav.helse.flex.syketilfelle.ventetid
 
+import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.shouldBe
 import no.nav.helse.flex.syketilfelle.FellesTestOppsett
 import no.nav.helse.flex.syketilfelle.lagArbeidsgiverSykmeldingDTO
@@ -72,7 +73,7 @@ class VentetidKunSendtBekreftetTest : FellesTestOppsett() {
                 sammeVentetidRequest = SammeVentetidRequest(),
             ).also { response ->
                 response.size shouldBe 2
-                response.map { it.ressursId }.containsAll(
+                response.map { it.ressursId }.shouldContainAll(
                     listOf(
                         bekreftetSykmelding.sykmelding.id,
                         sendtSykmelding.sykmelding.id,
@@ -125,7 +126,7 @@ class VentetidKunSendtBekreftetTest : FellesTestOppsett() {
                 sammeVentetidRequest = SammeVentetidRequest(),
             ).also { response ->
                 response.size shouldBe 1
-                response.map { it.ressursId }.containsAll(
+                response.map { it.ressursId }.shouldContainAll(
                     listOf(
                         melding.sykmelding.id,
                     ),
